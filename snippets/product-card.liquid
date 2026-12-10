@@ -1,0 +1,92 @@
+{%- comment -%}
+  Architectural furniture product card with live wood/upholstery finish swatch preview
+  and single-click AJAX Quick Add.
+  Usage: {% render 'product-card', product: product, show_swatches: true, fallback_asset: 'chair-oak.jpg' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign featured = product.featured_media
+  assign first_variant = product.selected_or_first_available_variant
+-%}
+
+<article class="product-card" data-product-card>
+  <a href="{{ product.url | default: '#' }}" class="product-card__media" aria-label="{{ product.title | default: fallback_title | escape }}">
+    {%- if featured -%}
+      <img
+        src="{{ featured | image_url: width: 900 }}"
+        srcset="{{ featured | image_url: width: 450 }} 450w, {{ featured | image_url: width: 900 }} 900w, {{ featured | image_url: width: 1200 }} 1200w"
+        sizes="(min-width: 1024px) 28vw, 48vw"
+        alt="{{ featured.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="{{ featured.width | default: 800 }}"
+        height="{{ featured.height | default: 1000 }}"
+        data-card-image
+      >
+    {%- elsif fallback_asset -%}
+      <img
+        src="{{ fallback_asset | asset_url }}"
+        alt="{{ fallback_title | default: 'Furniture piece' | escape }}"
+        loading="lazy"
+        width="800"
+        height="1000"
+        data-card-image
+      >
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__body">
+    <div class="product-card__head">
+      <h3 class="product-card__title">
+        <a href="{{ product.url | default: '#' }}">
+          {{ product.title | default: fallback_title }}
+        </a>
+      </h3>
+      {%- if product -%}
+        {% render 'price', product: product, use_variant: false %}
+      {%- else -%}
+        <div class="price-display"><span class="price-current">{{ fallback_price | default: '$1,480' }}</span></div>
+      {%- endif -%}
+    </div>
+
+    {%- if show_swatches and product.options_by_name['Finish'] != blank or show_swatches and product.options_by_name['Color'] != blank -%}
+      {%- assign finish_option = product.options_by_name['Finish'] | default: product.options_by_name['Color'] -%}
+      <div class="swatch-row" role="group" aria-label="Material finish">
+        {%- for value in finish_option.values limit: 5 -%}
+          {%- assign matched_variant = blank -%}
+          {%- for v in product.variants -%}
+            {%- if v.options contains value and matched_variant == blank -%}
+              {%- assign matched_variant = v -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <button
+            type="button"
+            class="swatch-dot{% if forloop.first %} is-active{% endif %}"
+            data-swatch-btn
+            data-variant-id="{{ matched_variant.id }}"
+            data-variant-img="{% if matched_variant.featured_media %}{{ matched_variant.featured_media | image_url: width: 900 }}{% endif %}"
+            data-swatch-name="{{ value | escape }}"
+            title="{{ value | escape }}"
+            aria-label="{{ value | escape }}"
+          >
+            <span class="swatch-dot__chip" data-finish-key="{{ value | handleize }}"></span>
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if first_variant and first_variant.available -%}
+      <div class="product-card__actions">
+        <button
+          type="button"
+          class="btn-link"
+          data-quick-add
+          data-variant-id="{{ first_variant.id }}"
+        >
+          {{ 'products.product.quick_add' | t }}
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</article>

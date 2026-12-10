@@ -1,0 +1,43 @@
+<section class="section-band">
+  <div class="container">
+    <h1 class="page-heading">{{ 'general.search.submit' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page-form">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+      >
+      <button type="submit" class="btn-primary">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="search-count">{{ 'general.search.results_with_count' | t: count: search.results_count }}</p>
+      {%- if search.results_count == 0 -%}
+        <p class="empty-state">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+      {%- else -%}
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, show_swatches: true %}
+            {%- else -%}
+              <article class="product-card">
+                <div class="product-card__body">
+                  <h3 class="product-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                </div>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Solvang Furniture",
+    "theme_version": "1.0.0",
+    "theme_author": "Giorgi A. (@raidshadowmc-sudo)",
+    "theme_documentation_url": "https://github.com/raidshadowmc-sudo/solvang-shopify-theme",
+    "theme_support_url": "https://github.com/raidshadowmc-sudo/solvang-shopify-theme/issues"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface / card ground",
+        "default": "#F4F4F2"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary ink",
+        "default": "#171614"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted ink",
+        "default": "#5E5B55"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Hairline border",
+        "default": "#E3E1DB"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Smoked oak accent",
+        "default": "#6E563B"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "plus_jakarta_sans_n5"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 85,
+        "max": 125,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Cart & Delivery",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-over AJAX cart drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_predictive_search",
+        "label": "Enable predictive product search",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free white-glove delivery threshold (whole currency units)",
+        "default": 1500
+      }
+    ]
+  },
+  {
+    "name": "Social & Showroom",
+    "settings": [
+      {
+        "type": "text",
+        "id": "showroom_city",
+        "label": "Showroom district",
+        "default": "Bredgade Quarter, Copenhagen"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL"
+      }
+    ]
+  }
+]

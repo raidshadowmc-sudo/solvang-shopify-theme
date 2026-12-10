@@ -1,0 +1,20 @@
+name: Theme Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JSON schemas, Liquid tags, and theme assets
+        run: node scripts/validate_theme.mjs
+      - name: Check client JS syntax
+        run: node --check assets/theme.js

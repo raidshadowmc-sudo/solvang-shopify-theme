@@ -1,0 +1,120 @@
+<section class="section-band">
+  <div class="container">
+    <div class="collection-header">
+      <div>
+        <h1 class="page-heading">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <p class="collection-header__desc">{{ collection.description }}</p>
+        {%- endif -%}
+      </div>
+      <div class="collection-header__count">
+        {{ 'collections.general.item_count' | t: count: collection.products_count }}
+      </div>
+    </div>
+
+    <div class="collection-toolbar" data-collection-toolbar>
+      {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+        <form class="filter-bar" data-filter-form>
+          {%- for filter in collection.filters -%}
+            <details class="filter-dropdown">
+              <summary class="filter-dropdown__summary">
+                <span>{{ filter.label }}</span>
+                {% render 'icon', name: 'chevron-down' %}
+              </summary>
+              <div class="filter-dropdown__menu">
+                {%- for value in filter.values -%}
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span>{{ value.label }} ({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        </form>
+      {%- endif -%}
+
+      {%- if section.settings.enable_sorting -%}
+        <div class="sort-control">
+          <label for="SortBy">{{ 'collections.general.sort_by' | t }}</label>
+          <select id="SortBy" name="sort_by" data-sort-select>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected="selected"{% endif %}>
+                {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {%- if collection.products.size == 0 -%}
+        <div class="empty-state">
+          <p>{{ 'collections.general.empty' | t }}</p>
+          <a href="{{ collection.url }}" class="btn-outline">{{ 'collections.general.clear_filters' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="product-grid" data-collection-grid>
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product, show_swatches: section.settings.show_swatches %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="btn-outline">{{ 'general.pagination.previous' | t }}</a>
+            {%- endif -%}
+            <span class="pagination__status">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="btn-outline">{{ 'general.pagination.next' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection catalog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Pieces per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable facet filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sort selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Show finish swatches on cards",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

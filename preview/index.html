@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SOLVANG — Architectural Furniture Storefront Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-surface: #f4f4f2;
+        --color-ink: #171614;
+        --color-muted: #5e5b55;
+        --color-border: #e3e1db;
+        --color-accent: #6e563b;
+        --font-heading: "Plus Jakarta Sans", -apple-system, sans-serif;
+        --font-body: "Inter", -apple-system, sans-serif;
+        --heading-scale: 1;
+        --container-max: 1360px;
+        --gutter: clamp(18px, 3vw, 48px);
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/theme.css" />
+    <script>
+      window.SOLVANG = {
+        routes: { cart_url: "#", cart_add_url: "#", cart_change_url: "#", cart_update_url: "#" },
+        moneyFormat: "${{amount}}",
+        freeShippingThreshold: 150000,
+        strings: {
+          addToCart: "Add to bag",
+          soldOut: "Sold out",
+          freeShippingRemaining: "Add {{ amount }} more for complimentary white-glove delivery.",
+          freeShippingUnlocked: "Complimentary white-glove delivery unlocked."
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div class="announcement-bar" role="region" aria-label="Delivery banner">
+      <div class="container announcement-bar__inner">
+        <p class="announcement-bar__text">Complimentary white-glove delivery on orders over $1,500.</p>
+        <a href="#craftsmanship" class="announcement-bar__link">Delivery guide</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="site-header__left">
+          <a href="#" class="brand-wordmark">SOLVANG</a>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#collection" class="site-nav__link is-active">Seating</a>
+          <a href="#collection" class="site-nav__link">Tables</a>
+          <a href="#collection" class="site-nav__link">Storage</a>
+          <a href="#lookbook" class="site-nav__link">Living Room</a>
+          <a href="#craftsmanship" class="site-nav__link">Joinery</a>
+        </nav>
+        <div class="site-header__actions">
+          <a href="#cart" class="cart-trigger" data-cart-open>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+            </svg>
+            <span class="cart-trigger__label">Bag</span>
+            <span class="cart-trigger__count" data-cart-count>1</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="MainContent">
+      <section class="hero-editorial" data-enter>
+        <div class="container hero-editorial__grid">
+          <div class="hero-editorial__copy">
+            <h1 class="hero-editorial__title">Solid timber furniture built for quiet rooms.</h1>
+            <p class="hero-editorial__lead">
+              Kiln-dried European oak, vegetable-tanned saddle leather, and mortise joinery shaped in small batches.
+            </p>
+            <div class="hero-editorial__actions">
+              <a href="#collection" class="btn-primary">Explore collection</a>
+              <a href="#craftsmanship" class="btn-outline">Timber care guide</a>
+            </div>
+          </div>
+          <div class="hero-editorial__media">
+            <img src="../assets/hero-living-room.jpg" alt="Scandinavian living room with cream boucle modular sofa and oak coffee table" width="1600" height="900" />
+          </div>
+        </div>
+      </section>
+
+      <section id="collection" class="section-band">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-head__title">Current production</h2>
+            <a href="#categories" class="section-head__link">View full catalog</a>
+          </div>
+          <div class="product-grid">
+            <article class="product-card" data-product-card>
+              <a href="#lookbook" class="product-card__media">
+                <img src="../assets/chair-oak.jpg" alt="Korsor Lounge Chair in white oak and boucle linen" width="960" height="1200" data-card-image />
+              </a>
+              <div class="product-card__body">
+                <div class="product-card__head">
+                  <h3 class="product-card__title">Korsor Lounge Chair</h3>
+                  <div class="price-display"><span class="price-current">$1,480</span></div>
+                </div>
+                <div class="swatch-row" role="group" aria-label="Material finish">
+                  <button type="button" class="swatch-dot is-active" data-swatch-btn title="Natural Oak"><span class="swatch-dot__chip" data-finish-key="natural-oak"></span></button>
+                  <button type="button" class="swatch-dot" data-swatch-btn title="Smoked Walnut"><span class="swatch-dot__chip" data-finish-key="smoked-walnut"></span></button>
+                  <button type="button" class="swatch-dot" data-swatch-btn title="Chalk Boucle"><span class="swatch-dot__chip" data-finish-key="chalk-boucle"></span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card>
+              <a href="#lookbook" class="product-card__media">
+                <img src="../assets/table-walnut.jpg" alt="Alba Smoked Walnut Dining Table" width="960" height="1200" data-card-image />
+              </a>
+              <div class="product-card__body">
+                <div class="product-card__head">
+                  <h3 class="product-card__title">Alba Dining Table</h3>
+                  <div class="price-display"><span class="price-current">$3,290</span></div>
+                </div>
+                <div class="swatch-row" role="group" aria-label="Material finish">
+                  <button type="button" class="swatch-dot is-active" data-swatch-btn title="Smoked Walnut"><span class="swatch-dot__chip" data-finish-key="smoked-walnut"></span></button>
+                  <button type="button" class="swatch-dot" data-swatch-btn title="White Oak"><span class="swatch-dot__chip" data-finish-key="white-oak"></span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card>
+              <a href="#lookbook" class="product-card__media">
+                <img src="../assets/credenza-ash.jpg" alt="Vester Slatted Ash Credenza" width="960" height="1200" data-card-image />
+              </a>
+              <div class="product-card__body">
+                <div class="product-card__head">
+                  <h3 class="product-card__title">Vester Slatted Credenza</h3>
+                  <div class="price-display"><span class="price-current">$2,640</span></div>
+                </div>
+                <div class="swatch-row" role="group" aria-label="Material finish">
+                  <button type="button" class="swatch-dot is-active" data-swatch-btn title="Natural Ash"><span class="swatch-dot__chip" data-finish-key="natural-ash"></span></button>
+                  <button type="button" class="swatch-dot" data-swatch-btn title="Charcoal Black"><span class="swatch-dot__chip" data-finish-key="charcoal"></span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="lookbook" class="section-band section-band--surface">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-head__title">Shop the living room</h2>
+            <p class="section-head__sub">Select a marker to inspect timber species and dimensions.</p>
+          </div>
+          <div class="lookbook" data-lookbook>
+            <div class="lookbook__canvas">
+              <img src="../assets/hero-living-room.jpg" alt="Living room arrangement lookbook" width="1600" height="900" />
+              <button type="button" class="lookbook__pin is-active" style="left: 66%; top: 60%;" data-lookbook-pin="0">1</button>
+              <button type="button" class="lookbook__pin" style="left: 45%; top: 72%;" data-lookbook-pin="1">2</button>
+              <button type="button" class="lookbook__pin" style="left: 42%; top: 53%;" data-lookbook-pin="2">3</button>
+            </div>
+            <div class="lookbook__sidebar">
+              <div class="lookbook__card is-active" data-lookbook-panel="0">
+                <div class="lookbook__num">Piece 1</div>
+                <h3 class="lookbook__title">Solvang Boucle Low Sofa</h3>
+                <p class="lookbook__desc">W 248 cm x D 102 cm x H 69 cm</p>
+                <div class="price-display"><span class="price-current">$4,150</span></div>
+              </div>
+              <div class="lookbook__card" data-lookbook-panel="1">
+                <div class="lookbook__num">Piece 2</div>
+                <h3 class="lookbook__title">Hvide Monolith Oak Table</h3>
+                <p class="lookbook__desc">W 130 cm x D 78 cm x H 32 cm</p>
+                <div class="price-display"><span class="price-current">$1,390</span></div>
+              </div>
+              <div class="lookbook__card" data-lookbook-panel="2">
+                <div class="lookbook__num">Piece 3</div>
+                <h3 class="lookbook__title">Korsor Corner Reading Chair</h3>
+                <p class="lookbook__desc">W 72 cm x D 76 cm x H 74 cm</p>
+                <div class="price-display"><span class="price-current">$1,480</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="craftsmanship" class="section-band">
+        <div class="container split-feature">
+          <div class="split-feature__media">
+            <img src="../assets/joinery-detail.jpg" alt="White oak mortise and tenon furniture joinery" width="960" height="1200" />
+          </div>
+          <div class="split-feature__body">
+            <h2 class="split-feature__title">Quarter-sawn white oak and wedged mortises.</h2>
+            <p class="split-feature__copy">
+              Every frame leaves our workshop unfinished by lacquer or polyurethane. We hand-rub raw linseed and beeswax soap into open grain so scratches sand out cleanly at home years later.
+            </p>
+            <dl class="spec-table">
+              <div class="spec-table__row"><dt>Primary timber</dt><dd>FSC European White Oak & Smoked Walnut</dd></div>
+              <div class="spec-table__row"><dt>Kiln moisture target</dt><dd>7.5% to 9.0% before milling</dd></div>
+              <div class="spec-table__row"><dt>Upholstery hide</dt><dd>Vegetable-tanned Scandinavian saddle leather</dd></div>
+              <div class="spec-table__row"><dt>Structural warranty</dt><dd>25 years on mortise and tenon frames</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__bottom">
+        <span>SOLVANG Furniture — Shopify OS 2.0 Open Source Theme</span>
+        <span>Bredgade Quarter, Copenhagen</span>
+      </div>
+    </footer>
+
+    <aside class="cart-drawer" hidden data-cart-drawer role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div class="cart-drawer__backdrop" data-cart-close></div>
+      <div class="cart-drawer__panel">
+        <div class="cart-drawer__head">
+          <h2 class="cart-drawer__title">Your bag</h2>
+          <button type="button" class="icon-btn" data-cart-close aria-label="Close">&times;</button>
+        </div>
+        <div class="cart-drawer__shipping">
+          <p class="cart-drawer__shipping-text">Add $20 more for complimentary white-glove delivery.</p>
+          <div class="cart-drawer__progress"><div class="cart-drawer__progress-fill" style="width:98%;"></div></div>
+        </div>
+        <div class="cart-drawer__items">
+          <div class="cart-line">
+            <div class="cart-line__media"><img src="../assets/chair-oak.jpg" alt="Korsor Lounge Chair" width="76" height="95" /></div>
+            <div class="cart-line__info">
+              <div class="cart-line__title">Korsor Lounge Chair</div>
+              <div class="cart-line__variant">Natural Oak / Boucle Chalk</div>
+              <div class="cart-line__bottom"><span>Qty 1</span><span>$1,480</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cart-drawer__footer">
+          <div class="cart-drawer__subtotal"><span>Subtotal</span><strong>$1,480</strong></div>
+          <button type="button" class="btn-primary cart-drawer__checkout">Proceed to checkout</button>
+        </div>
+      </div>
+    </aside>
+
+    <script src="../assets/theme.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Solid timber furniture built for quiet rooms.",
+        "subtext": "Kiln-dried European oak, vegetable-tanned saddle leather, and mortise joinery shaped in small batches.",
+        "cta_label": "Explore collection",
+        "secondary_label": "Timber care guide"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "blocks": {
+        "piece_1": {
+          "type": "sample_piece",
+          "settings": {
+            "title": "Korsor Sling Lounge Chair",
+            "price": "$1,480",
+            "fallback_asset": "chair-oak.jpg"
+          }
+        },
+        "piece_2": {
+          "type": "sample_piece",
+          "settings": {
+            "title": "Alba Smoked Walnut Dining Table",
+            "price": "$3,290",
+            "fallback_asset": "table-walnut.jpg"
+          }
+        },
+        "piece_3": {
+          "type": "sample_piece",
+          "settings": {
+            "title": "Vester Slatted Ash Credenza",
+            "price": "$2,640",
+            "fallback_asset": "credenza-ash.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "piece_1",
+        "piece_2",
+        "piece_3"
+      ],
+      "settings": {
+        "heading": "Current production",
+        "products_to_show": 6,
+        "show_swatches": true,
+        "view_all_label": "View full catalog"
+      }
+    },
+    "lookbook": {
+      "type": "room-lookbook",
+      "blocks": {
+        "spot_1": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Solvang Boucle Low Sofa",
+            "dimensions": "W 248 cm x D 102 cm x H 69 cm",
+            "fallback_price": "$4,150",
+            "pos_x": 66,
+            "pos_y": 60
+          }
+        },
+        "spot_2": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Hvide Monolith Oak Table",
+            "dimensions": "W 130 cm x D 78 cm x H 32 cm",
+            "fallback_price": "$1,390",
+            "pos_x": 45,
+            "pos_y": 72
+          }
+        },
+        "spot_3": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Korsor Corner Reading Chair",
+            "dimensions": "W 72 cm x D 76 cm x H 74 cm",
+            "fallback_price": "$1,480",
+            "pos_x": 42,
+            "pos_y": 53
+          }
+        }
+      },
+      "block_order": [
+        "spot_1",
+        "spot_2",
+        "spot_3"
+      ],
+      "settings": {
+        "heading": "Shop the living room",
+        "caption": "Select a marker to inspect timber species, dimensions, and availability."
+      }
+    },
+    "craftsmanship": {
+      "type": "craftsmanship-split",
+      "blocks": {
+        "spec_1": {
+          "type": "spec",
+          "settings": { "term": "Primary timber", "value": "FSC European White Oak & Smoked Walnut" }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": { "term": "Kiln moisture target", "value": "7.5% to 9.0% before milling" }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": { "term": "Upholstery hide", "value": "Vegetable-tanned Scandinavian saddle leather" }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": { "term": "Structural warranty", "value": "25 years on mortise and tenon frames" }
+        }
+      },
+      "block_order": [
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4"
+      ],
+      "settings": {
+        "heading": "Quarter-sawn white oak and wedged mortises.",
+        "body": "Every frame leaves our workshop unfinished by lacquer or polyurethane. We hand-rub raw linseed and beeswax soap into open grain so scratches sand out cleanly at home years later."
+      }
+    },
+    "categories": {
+      "type": "collection-showcase",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "Lounge Seating",
+            "note": "Oak frames & saddle leather",
+            "fallback_asset": "chair-oak.jpg"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "Dining Tables",
+            "note": "Extendable & monolith slabs",
+            "fallback_asset": "table-walnut.jpg"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Architectural Storage",
+            "note": "Slatted ash credenzas",
+            "fallback_asset": "credenza-ash.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3"
+      ],
+      "settings": {
+        "heading": "Browse by room & typologies"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "lookbook",
+    "craftsmanship",
+    "categories"
+  ]
+}

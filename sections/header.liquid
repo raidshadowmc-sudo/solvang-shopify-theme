@@ -1,0 +1,151 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <div class="site-header__left">
+      <button
+        type="button"
+        class="icon-btn site-header__burger"
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+        aria-expanded="false"
+        data-mobile-menu-toggle
+      >
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      <a href="{{ routes.root_url }}" class="brand-wordmark">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 280 }}"
+            alt="{{ shop.name | escape }}"
+            width="{{ section.settings.logo_width }}"
+            height="32"
+          >
+        {%- else -%}
+          <span>{{ shop.name | default: 'SOLVANG' }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a
+            href="{{ link.url }}"
+            class="site-nav__link{% if link.active %} is-active{% endif %}"
+          >
+            {{ link.title }}
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.collections_url }}/seating" class="site-nav__link">Seating</a>
+        <a href="{{ routes.collections_url }}/tables" class="site-nav__link">Tables</a>
+        <a href="{{ routes.collections_url }}/storage" class="site-nav__link">Storage</a>
+        <a href="{{ routes.collections_url }}/objects" class="site-nav__link">Objects</a>
+      {%- endif -%}
+    </nav>
+
+    <div class="site-header__actions">
+      {%- if settings.enable_predictive_search -%}
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="{{ 'sections.header.search' | t }}"
+          data-search-toggle
+        >
+          {% render 'icon', name: 'search' %}
+        </button>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="site-header__text-link">
+          {{ 'sections.header.account' | t }}
+        </a>
+      {%- endif -%}
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="cart-trigger"
+        {% if settings.enable_cart_drawer %}data-cart-open{% endif %}
+        aria-label="{{ 'sections.header.cart' | t }}"
+      >
+        {% render 'icon', name: 'bag' %}
+        <span class="cart-trigger__label">{{ 'sections.header.cart' | t }}</span>
+        <span class="cart-trigger__count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- if settings.enable_predictive_search -%}
+    <div class="search-drawer" hidden data-search-drawer>
+      <div class="container search-drawer__inner">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+          <input
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+            aria-label="{{ 'general.accessibility.search' | t }}"
+            data-predictive-input
+          >
+          <button type="submit" class="btn-outline">{{ 'general.search.submit' | t }}</button>
+          <button type="button" class="icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-search-close>
+            {% render 'icon', name: 'close' %}
+          </button>
+        </form>
+        <div class="predictive-results" data-predictive-results hidden></div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="mobile-drawer" hidden data-mobile-drawer>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <span class="brand-wordmark">{{ shop.name | default: 'SOLVANG' }}</span>
+        <button type="button" class="icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-mobile-menu-close>
+          {% render 'icon', name: 'close' %}
+        </button>
+      </div>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}
+            <a href="{{ link.url }}" class="mobile-drawer__link">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.collections_url }}/seating" class="mobile-drawer__link">Seating</a>
+          <a href="{{ routes.collections_url }}/tables" class="mobile-drawer__link">Tables</a>
+          <a href="{{ routes.collections_url }}/storage" class="mobile-drawer__link">Storage</a>
+          <a href="{{ routes.collections_url }}/objects" class="mobile-drawer__link">Objects</a>
+        {%- endif -%}
+      </nav>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 220,
+      "step": 10,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

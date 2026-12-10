@@ -1,0 +1,17 @@
+{
+  "current": {
+    "color_background": "#FFFFFF",
+    "color_surface": "#F4F4F2",
+    "color_ink": "#171614",
+    "color_muted": "#5E5B55",
+    "color_border": "#E3E1DB",
+    "color_accent": "#6E563B",
+    "font_heading": "plus_jakarta_sans_n5",
+    "font_body": "inter_n4",
+    "heading_scale": 100,
+    "enable_cart_drawer": true,
+    "enable_predictive_search": true,
+    "free_shipping_threshold": 1500,
+    "showroom_city": "Bredgade Quarter, Copenhagen"
+  }
+}

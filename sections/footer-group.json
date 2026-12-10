@@ -1,0 +1,29 @@
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "col_furniture": {
+          "type": "link_list",
+          "settings": { "heading": "Furniture" }
+        },
+        "col_care": {
+          "type": "link_list",
+          "settings": { "heading": "Timber & Care" }
+        }
+      },
+      "block_order": [
+        "col_furniture",
+        "col_care"
+      ],
+      "settings": {
+        "studio_note": "Architectural domestic furniture in FSC white oak, smoked walnut, and saddle leather."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,100 @@
+<section class="section-band">
+  <div class="container split-feature">
+    <div class="split-feature__media">
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1200 }}"
+          alt="{{ section.settings.heading | escape }}"
+          loading="lazy"
+          width="{{ section.settings.image.width | default: 960 }}"
+          height="{{ section.settings.image.height | default: 1200 }}"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'joinery-detail.jpg' | asset_url }}"
+          alt="{{ section.settings.heading | escape }}"
+          loading="lazy"
+          width="960"
+          height="1200"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="split-feature__body">
+      <h2 class="split-feature__title">{{ section.settings.heading }}</h2>
+      <p class="split-feature__copy">{{ section.settings.body }}</p>
+
+      <dl class="spec-table">
+        {%- for block in section.blocks -%}
+          <div class="spec-table__row" {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.term }}</dt>
+            <dd>{{ block.settings.value }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn-outline">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craftsmanship & specs",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Joinery photograph"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quarter-sawn white oak and wedged mortises."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Craft narrative",
+      "default": "Every frame leaves our workshop unfinished by lacquer or polyurethane. We hand-rub raw linseed and beeswax soap into open grain so scratches sand out cleanly at home years later."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Action label",
+      "default": "Read timber care guide"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Action URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Material specification",
+      "settings": [
+        { "type": "text", "id": "term", "label": "Label", "default": "Timber kiln moisture" },
+        { "type": "text", "id": "value", "label": "Value", "default": "7.5% to 9.0% equilibrium" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craftsmanship & specs",
+      "blocks": [
+        { "type": "spec", "settings": { "term": "Primary timber", "value": "FSC European White Oak & Smoked Walnut" } },
+        { "type": "spec", "settings": { "term": "Kiln moisture target", "value": "7.5% to 9.0% before milling" } },
+        { "type": "spec", "settings": { "term": "Upholstery hide", "value": "Vegetable-tanned Scandinavian saddle leather" } },
+        { "type": "spec", "settings": { "term": "Structural warranty", "value": "25 years on mortise and tenon frames" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

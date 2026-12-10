@@ -1,0 +1,43 @@
+{%- if section.settings.show_announcement -%}
+  <div class="announcement-bar" role="region" aria-label="{{ section.settings.text | escape }}">
+    <div class="container announcement-bar__inner">
+      <p class="announcement-bar__text">{{ section.settings.text }}</p>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: '#' }}" class="announcement-bar__link">
+          {{ section.settings.link_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement copy",
+      "default": "Complimentary white-glove delivery on orders over $1,500."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Optional link label",
+      "default": "Delivery guide"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ]
+}
+{% endschema %}

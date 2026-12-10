@@ -1,0 +1,8 @@
+.github/
+.git/
+scripts/
+preview/
+README.md
+LICENSE
+.gitignore
+.shopifyignore

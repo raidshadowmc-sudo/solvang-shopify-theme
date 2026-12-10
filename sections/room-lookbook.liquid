@@ -1,0 +1,175 @@
+<section class="section-band section-band--surface">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-head__title">{{ section.settings.heading }}</h2>
+      <p class="section-head__sub">{{ section.settings.caption }}</p>
+    </div>
+
+    <div class="lookbook" data-lookbook>
+      <div class="lookbook__canvas">
+        {%- if section.settings.room_image != blank -%}
+          <img
+            src="{{ section.settings.room_image | image_url: width: 1600 }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ section.settings.room_image.width | default: 1600 }}"
+            height="{{ section.settings.room_image.height | default: 900 }}"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'hero-living-room.jpg' | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="1600"
+            height="900"
+          >
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="lookbook__pin{% if forloop.first %} is-active{% endif %}"
+            style="left: {{ block.settings.pos_x }}%; top: {{ block.settings.pos_y }}%;"
+            data-lookbook-pin="{{ forloop.index0 }}"
+            aria-label="{{ block.settings.product.title | default: block.settings.label | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            <span>{{ forloop.index }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="lookbook__sidebar">
+        {%- for block in section.blocks -%}
+          {%- assign item = block.settings.product -%}
+          <div class="lookbook__card{% if forloop.first %} is-active{% endif %}" data-lookbook-panel="{{ forloop.index0 }}">
+            <div class="lookbook__num">Piece {{ forloop.index }}</div>
+            <h3 class="lookbook__title">{{ item.title | default: block.settings.label }}</h3>
+            <p class="lookbook__desc">{{ block.settings.dimensions }}</p>
+            {%- if item != blank -%}
+              {% render 'price', product: item, use_variant: true %}
+              <div class="lookbook__cta">
+                <a href="{{ item.url }}" class="btn-outline">{{ block.settings.link_label }}</a>
+                {%- if item.selected_or_first_available_variant.available -%}
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    data-quick-add
+                    data-variant-id="{{ item.selected_or_first_available_variant.id }}"
+                  >
+                    {{ 'products.product.add_to_cart' | t }}
+                  </button>
+                {%- endif -%}
+              </div>
+            {%- else -%}
+              <div class="price-display"><span class="price-current">{{ block.settings.fallback_price }}</span></div>
+              <div class="lookbook__cta">
+                <a href="{{ routes.all_products_collection_url }}" class="btn-outline">{{ block.settings.link_label }}</a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Room lookbook",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the living room"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Short note",
+      "default": "Select a marker to inspect timber species, dimensions, and availability."
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image",
+      "label": "Room photograph"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Furniture hotspot",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Fallback title",
+          "default": "Lille Modular Sofa"
+        },
+        {
+          "type": "text",
+          "id": "dimensions",
+          "label": "Dimensions note",
+          "default": "W 240 cm x D 98 cm x H 71 cm"
+        },
+        {
+          "type": "text",
+          "id": "fallback_price",
+          "label": "Fallback price",
+          "default": "$4,150"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "View button label",
+          "default": "Inspect specifications"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "label": "Horizontal position (%)",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "default": 36
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "label": "Vertical position (%)",
+          "min": 15,
+          "max": 85,
+          "step": 1,
+          "default": 58
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Room lookbook",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": { "label": "Solvang Boucle Low Sofa", "dimensions": "W 248 cm x D 102 cm x H 69 cm", "fallback_price": "$4,150", "pos_x": 38, "pos_y": 56 }
+        },
+        {
+          "type": "hotspot",
+          "settings": { "label": "Hvide Monolith Oak Table", "dimensions": "W 130 cm x D 78 cm x H 32 cm", "fallback_price": "$1,390", "pos_x": 58, "pos_y": 72 }
+        },
+        {
+          "type": "hotspot",
+          "settings": { "label": "Korsor Lounge Chair", "dimensions": "W 72 cm x D 76 cm x H 74 cm", "fallback_price": "$1,480", "pos_x": 76, "pos_y": 60 }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

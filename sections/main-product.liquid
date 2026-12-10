@@ -1,0 +1,180 @@
+<section class="section-band" data-product-root data-product-id="{{ product.id }}">
+  <div class="container pdp-grid">
+    <div class="pdp-gallery">
+      <div class="pdp-gallery__main">
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+        {%- assign main_media = current_variant.featured_media | default: product.featured_media -%}
+        {%- if main_media != blank -%}
+          <img
+            src="{{ main_media | image_url: width: 1400 }}"
+            alt="{{ main_media.alt | default: product.title | escape }}"
+            width="{{ main_media.width | default: 1000 }}"
+            height="{{ main_media.height | default: 1250 }}"
+            data-pdp-main-image
+          >
+        {%- else -%}
+          <img
+            src="{{ 'chair-oak.jpg' | asset_url }}"
+            alt="{{ product.title | escape }}"
+            width="960"
+            height="1200"
+            data-pdp-main-image
+          >
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div class="pdp-gallery__thumbs">
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="pdp-thumb{% if media.id == main_media.id %} is-active{% endif %}"
+              data-pdp-thumb="{{ media | image_url: width: 1400 }}"
+              aria-label="Inspect view {{ forloop.index }}"
+            >
+              <img
+                src="{{ media | image_url: width: 280 }}"
+                alt="{{ media.alt | default: product.title | escape }}"
+                loading="lazy"
+                width="140"
+                height="175"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <h1 class="pdp-title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+
+          {%- when 'price' -%}
+            <div class="pdp-price" data-pdp-price {{ block.shopify_attributes }}>
+              {% render 'price', product: product, use_variant: true %}
+            </div>
+
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant -%}
+              <div class="pdp-variants" data-variant-picker {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  <fieldset class="variant-group">
+                    <legend class="variant-group__label">
+                      {{ option.name }}: <strong data-option-selected>{{ option.selected_value }}</strong>
+                    </legend>
+                    <div class="variant-options">
+                      {%- for value in option.values -%}
+                        {%- assign is_finish = false -%}
+                        {%- assign opt_lower = option.name | downcase -%}
+                        {%- if opt_lower == 'finish' or opt_lower == 'color' or opt_lower == 'timber' -%}
+                          {%- assign is_finish = true -%}
+                        {%- endif -%}
+                        <label class="variant-pill{% if is_finish %} is-swatch{% endif %}{% if option.selected_value == value %} is-selected{% endif %}">
+                          <input
+                            type="radio"
+                            name="options[{{ option.name | escape }}]"
+                            value="{{ value | escape }}"
+                            data-option-index="{{ forloop.parentloop.index0 }}"
+                            {% if option.selected_value == value %}checked{% endif %}
+                          >
+                          {%- if is_finish -%}
+                            <span class="swatch-dot__chip" data-finish-key="{{ value | handleize }}"></span>
+                          {%- endif -%}
+                          <span>{{ value }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="pdp-buy" {{ block.shopify_attributes }}>
+              {%- form 'product', product, data-product-form: '' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
+                <div class="pdp-buy__row">
+                  <div class="qty-stepper" data-qty-stepper>
+                    <button type="button" aria-label="Decrease quantity" data-qty-minus>{% render 'icon', name: 'minus' %}</button>
+                    <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}">
+                    <button type="button" aria-label="Increase quantity" data-qty-plus>{% render 'icon', name: 'plus' %}</button>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn-primary pdp-buy__submit"
+                    {% unless current_variant.available %}disabled{% endunless %}
+                    data-add-to-cart-btn
+                  >
+                    {%- if current_variant.available -%}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {%- else -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- endif -%}
+                  </button>
+                </div>
+                <p class="pdp-leadtime">{{ block.settings.lead_time_note }}</p>
+              {%- endform -%}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="pdp-description rte" {{ block.shopify_attributes }}>
+                {{ product.description }}
+              </div>
+            {%- endif -%}
+
+          {%- when 'collapsible_spec' -%}
+            <details class="pdp-accordion" {{ block.shopify_attributes }}{% if block.settings.open_default %} open{% endif %}>
+              <summary class="pdp-accordion__summary">
+                <span>{{ block.settings.heading }}</span>
+                {% render 'icon', name: 'chevron-down' %}
+              </summary>
+              <div class="pdp-accordion__content">
+                {{ block.settings.content }}
+              </div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Product details",
+  "blocks": [
+    { "type": "title", "name": "Product title", "limit": 1 },
+    { "type": "price", "name": "Price display", "limit": 1 },
+    { "type": "variant_picker", "name": "Finish & size selector", "limit": 1 },
+    {
+      "type": "buy_buttons",
+      "name": "Add to bag controls",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "lead_time_note",
+          "label": "Dispatch / workshop lead time",
+          "default": "Dispatches within 5 business days for in-stock timber."
+        }
+      ]
+    },
+    { "type": "description", "name": "Product description", "limit": 1 },
+    {
+      "type": "collapsible_spec",
+      "name": "Specification accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Title", "default": "Dimensions & tolerances" },
+        { "type": "richtext", "id": "content", "label": "Details", "default": "<p>Width: 72 cm · Depth: 76 cm · Seat height: 39 cm · Solid European oak weight: 14.5 kg.</p>" },
+        { "type": "checkbox", "id": "open_default", "label": "Expanded by default", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

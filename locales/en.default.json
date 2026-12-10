@@ -1,0 +1,81 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search"
+    },
+    "search": {
+      "placeholder": "Search chairs, tables, woods...",
+      "submit": "Search",
+      "no_results": "No furniture pieces matched \"{{ terms }}\".",
+      "results_with_count": {
+        "one": "{{ count }} piece found",
+        "other": "{{ count }} pieces found"
+      }
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "quick_add": "Quick add",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "on_sale": "Archive reduction",
+      "from_price": "From {{ price }}",
+      "dimensions": "Dimensions & tolerances",
+      "materials": "Timber & upholstery care",
+      "delivery": "White-glove delivery",
+      "made_to_order": "Built to order in 3 weeks"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_products": "All pieces",
+      "empty": "No pieces match the selected filters.",
+      "clear_filters": "Clear filters",
+      "sort_by": "Sort by",
+      "item_count": {
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "cart": "Bag",
+      "search": "Search",
+      "account": "Account"
+    },
+    "cart": {
+      "title": "Your bag",
+      "empty": "Your bag is empty.",
+      "continue_shopping": "Explore collection",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to checkout",
+      "note_label": "Delivery access notes (stairs, freight elevator)",
+      "free_shipping_remaining": "Add {{ amount }} more for complimentary white-glove delivery.",
+      "free_shipping_unlocked": "Complimentary white-glove delivery unlocked.",
+      "remove": "Remove"
+    },
+    "footer": {
+      "newsletter_heading": "Studio dispatches",
+      "newsletter_placeholder": "Email address",
+      "newsletter_submit": "Subscribe",
+      "newsletter_success": "Subscribed to studio dispatches."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The piece or room guide you requested has moved.",
+      "link": "Return to studio showcase"
+    }
+  }
+}

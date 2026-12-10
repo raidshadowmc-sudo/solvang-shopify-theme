@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "variant_picker": { "type": "variant_picker" },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": { "lead_time_note": "Dispatches within 5 business days for in-stock timber." }
+        },
+        "description": { "type": "description" },
+        "spec_dimensions": {
+          "type": "collapsible_spec",
+          "settings": {
+            "heading": "Dimensions & tolerances",
+            "content": "<p>Width: 72 cm · Depth: 76 cm · Seat height: 39 cm · Solid European oak weight: 14.5 kg.</p>",
+            "open_default": true
+          }
+        },
+        "spec_materials": {
+          "type": "collapsible_spec",
+          "settings": {
+            "heading": "Timber & upholstery care",
+            "content": "<p>Finished with raw linseed oil and natural beeswax soap. Wipe spills dry; condition saddle leather annually.</p>",
+            "open_default": false
+          }
+        },
+        "spec_delivery": {
+          "type": "collapsible_spec",
+          "settings": {
+            "heading": "White-glove delivery",
+            "content": "<p>Scheduled two-person placement, packaging removal, and assembly on orders above $1,500.</p>",
+            "open_default": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "spec_dimensions",
+        "spec_materials",
+        "spec_delivery"
+      ]
+    }
+  },
+  "order": ["main"]
+}
